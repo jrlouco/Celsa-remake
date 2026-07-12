@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CELSA REMAKE</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1 class="logo">CELSA REMAKE</h1>
+
+<canvas id="game" width="960" height="540"></canvas>
+
+<script src="script.js"></script>
+</body>
+</html>body{
+    margin:0;
+    background:#5dc8ff;
+    overflow:hidden;
+    font-family:Arial;
+}
+
+.logo{
+    text-align:center;
+    color:#ffd700;
+    font-size:48px;
+    text-shadow:4px 4px black;
+}
+
+canvas{
+    display:block;
+    margin:auto;
+    border:4px solid black;
+    background:#87CEEB;
+}const canvas=document.getElementById("game");
+const ctx=canvas.getContext("2d");
+
+let player={
+    x:100,
+    y:400,
+    w:40,
+    h:40,
+    vx:0,
+    vy:0,
+    jump:false
+};
+
+const gravity=0.8;
+
+const keys={};
+
+document.addEventListener("keydown",e=>keys[e.key]=true);
+document.addEventListener("keyup",e=>keys[e.key]=false);
+
+function update(){
+
+    if(keys["ArrowRight"]) player.vx=5;
+    else if(keys["ArrowLeft"]) player.vx=-5;
+    else player.vx=0;
+
+    if((keys[" "]||keys["ArrowUp"])&&!player.jump){
+        player.vy=-15;
+        player.jump=true;
+    }
+
+    player.vy+=gravity;
+
+    player.x+=player.vx;
+    player.y+=player.vy;
+
+    if(player.y>460){
+        player.y=460;
+        player.vy=0;
+        player.jump=false;
+    }
+}
+
+function draw(){
+
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+
+    ctx.fillStyle="#44aa44";
+    ctx.fillRect(0,500,960,40);
+
+    ctx.fillStyle="red";
+    ctx.fillRect(player.x,player.y,player.w,player.h);
+}
+
+function loop(){
+    update();
+    draw();
+    requestAnimationFrame(loop);
+}
+
+loop();
